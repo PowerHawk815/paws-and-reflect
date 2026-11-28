@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cb1rc33x57iq3"]
+
+[ext_resource type="Script" uid="uid://di22h8ir5jp2y" path="res://scripts/menus/main_menu.gd" id="1_xqga4"]
+
+[node name="MainMenu" type="Control" unique_id=85017143]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xqga4")
+
+[node name="MainButtons" type="VBoxContainer" parent="." unique_id=477580669]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 26.0
+offset_right = 221.0
+offset_bottom = 154.0
+offset_transform_enabled = true
+
+[node name="Title" type="Label" parent="MainButtons" unique_id=928566208]
+layout_mode = 2
+text = "Paws and Effect"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="MainButtons" unique_id=384605888]
+layout_mode = 2
+text = "Play"
+
+[node name="Options" type="Button" parent="MainButtons" unique_id=1507093259]
+layout_mode = 2
+text = "Options"
+
+[node name="Quit" type="Button" parent="MainButtons" unique_id=673828420]
+layout_mode = 2
+text = "Quit "
+
+[connection signal="pressed" from="MainButtons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MainButtons/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="MainButtons/Quit" to="." method="_on_quit_pressed"]

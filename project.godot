@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Paws and Reflect"
-run/main_scene="uid://bc1o2kyiisw18"
+run/main_scene="uid://cb1rc33x57iq3"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
