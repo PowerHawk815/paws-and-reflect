@@ -11,59 +11,57 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bp0ux")
 
-[node name="ScreenMode" type="Label" parent="." unique_id=1468816109]
-layout_mode = 0
-offset_left = 110.0
-offset_right = 211.0
-offset_bottom = 23.0
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=645099800]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=968782287]
+layout_mode = 2
+
+[node name="ScreenMode" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1468816109]
+layout_mode = 2
 text = "Screen Mode"
 horizontal_alignment = 1
 
-[node name="ScreenModeOptions" type="OptionButton" parent="ScreenMode" unique_id=395819405]
-layout_mode = 0
-offset_left = -10.5
-offset_top = 24.0
-offset_right = 111.5
-offset_bottom = 55.0
+[node name="ScreenModeOptions" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=395819405]
+unique_name_in_owner = true
+layout_mode = 2
 selected = 0
 item_count = 2
 popup/item_0/text = "Windowed"
-popup/item_0/id = 1
+popup/item_0/id = 0
 popup/item_1/text = "Fullscreen"
-popup/item_1/id = 0
+popup/item_1/id = 1
 
-[node name="Volume" type="Label" parent="." unique_id=1226698790]
-layout_mode = 0
-offset_left = 110.0
-offset_top = 57.0
-offset_right = 211.0
-offset_bottom = 80.0
+[node name="Volume" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1226698790]
+layout_mode = 2
 text = "Volume"
 horizontal_alignment = 1
 
-[node name="VolumeSlider" type="HSlider" parent="Volume" unique_id=1337192]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 28.0
-offset_right = 110.0
-offset_bottom = 44.0
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=67960371]
+layout_mode = 2
 
-[node name="Mute" type="CheckBox" parent="Volume" unique_id=82343875]
-layout_mode = 0
-offset_left = -13.0
-offset_top = 24.0
-offset_right = 12.0
-offset_bottom = 48.0
+[node name="Mute" type="CheckBox" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=82343875]
+unique_name_in_owner = true
+layout_mode = 2
 
-[node name="Back" type="Button" parent="." unique_id=1575590366]
-layout_mode = 0
-offset_left = 138.0
-offset_top = 149.0
-offset_right = 183.0
-offset_bottom = 180.0
+[node name="VolumeSlider" type="HSlider" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1337192]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Back" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1575590366]
+layout_mode = 2
 text = "Back"
 
-[connection signal="item_selected" from="ScreenMode/ScreenModeOptions" to="." method="_on_screen_mode_options_item_selected"]
-[connection signal="value_changed" from="Volume/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
-[connection signal="toggled" from="Volume/Mute" to="." method="_on_mute_toggled"]
-[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="item_selected" from="CenterContainer/VBoxContainer/ScreenModeOptions" to="." method="_on_screen_mode_options_item_selected"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/HBoxContainer/Mute" to="." method="_on_mute_toggled"]
+[connection signal="value_changed" from="CenterContainer/VBoxContainer/HBoxContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

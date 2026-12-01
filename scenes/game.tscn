@@ -1,3 +1,14 @@
 [gd_scene format=3 uid="uid://bc1o2kyiisw18"]
 
+[ext_resource type="Script" uid="uid://d3k82tyjiyw4b" path="res://scripts/game.gd" id="1_uwrxv"]
+
 [node name="Game" type="Node" unique_id=670809553]
+script = ExtResource("1_uwrxv")
+
+[node name="Menus" type="Control" parent="." unique_id=1260034829]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
