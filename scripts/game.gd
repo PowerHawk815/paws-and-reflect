@@ -1,7 +1,7 @@
 class_name Game
 extends Node
 
-@onready var menus: Control = $Menus
+@onready var menus_root: Control = $MenusRoot
 static var instance: Game
 var current_scene: Node = null
 
@@ -18,4 +18,4 @@ func load_scene(scene_path: String) -> void:
 
 	var packed: PackedScene = load(scene_path)
 	current_scene = packed.instantiate()
-	menus.add_child(current_scene)
+	menus_root.add_child(current_scene)

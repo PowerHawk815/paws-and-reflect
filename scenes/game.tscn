@@ -5,7 +5,7 @@
 [node name="Game" type="Node" unique_id=670809553]
 script = ExtResource("1_uwrxv")
 
-[node name="Menus" type="Control" parent="." unique_id=1260034829]
+[node name="MenusRoot" type="Control" parent="." unique_id=1260034829]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
